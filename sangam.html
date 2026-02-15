@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sangam Fashion Hub</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f2f2f2;
+    margin:0;
+}
+header{
+    background:black;
+    color:white;
+    padding:15px;
+    font-size:28px;
+    font-weight:bold;
+}
+.container{
+    width:90%;
+    margin:auto;
+    text-align:center;
+}
+form{
+    background:white;
+    padding:15px;
+    margin:20px 0;
+    border-radius:12px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+input,button{
+    padding:10px;
+    margin:5px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+button{
+    background:black;
+    color:white;
+    cursor:pointer;
+}
+.products{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+.card{
+    background:white;
+    margin:10px;
+    padding:12px;
+    border-radius:12px;
+    width:220px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+.card img{
+    width:100%;
+    border-radius:10px;
+}
+.price{
+    color:green;
+    font-weight:bold;
+    font-size:18px;
+}
+.buy{
+    background:green;
+    margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<header>Sangam Fashion Hub</header>
+
+<div class="container">
+
+<form id="productForm">
+<input type="file" id="img" accept="image/*" required>
+<input type="text" id="price" placeholder="Price ₹" required>
+<input type="text" id="size" placeholder="Sizes (S,M,L)" required>
+<input type="text" id="color" placeholder="Colour" required>
+<br>
+<button type="submit">Add Product</button>
+</form>
+
+<div class="products" id="productList"></div>
+
+</div>
+
+<script>
+document.getElementById("productForm").addEventListener("submit",function(e){
+    e.preventDefault();
+
+    let fileInput = document.getElementById("img");
+    let price = document.getElementById("price").value;
+    let size = document.getElementById("size").value;
+    let color = document.getElementById("color").value;
+
+    let reader = new FileReader();
+
+    reader.onload = function(){
+        let product = `
+        <div class="card">
+            <img src="${reader.result}">
+            <p class="price">₹ ${price}</p>
+            <p>Size: ${size}</p>
+            <p>Colour: ${color}</p>
+            <button class="buy" onclick="buyNow('${price}','${size}','${color}')">Buy Now</button>
+        </div>
+        `;
+        document.getElementById("productList").innerHTML += product;
+    }
+
+    reader.readAsDataURL(fileInput.files[0]);
+    this.reset();
+});
+
+function buyNow(price,size,color){
+    alert(
+        "Order Confirmed!\n\n"+
+        "Price: ₹"+price+"\n"+
+        "Size: "+size+"\n"+
+        "Colour: "+color
+    );
+}
+</script>
+
+</body>
+</html>
+
